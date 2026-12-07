@@ -4,6 +4,7 @@ import { Component } from 'react';
 import './App.css';
 import UsersList from './components/UsersList';
 import UserDetails from './components/UserDetails';
+import LoopDemo from './components/LoopDemo';
 
 const API_URL = 'https://jsonplaceholder.typicode.com/';
 
@@ -61,6 +62,21 @@ class App extends Component {
 					<div className='col'>
 						<UserDetails user={selectedUser} />
 					</div>
+				</div>
+
+				<hr />
+				{/* Components con componentDidUpdate corretto (a sinistra) e sbagliato (a destra) */}
+				<div>
+					<h2>
+						Esempio prevProps (a sinistra) e loop infinito (a
+						destra)
+					</h2>
+					<p className='subtitle'>
+						Stesso <code>title</code> passato a entrambi i
+						components, uno confronta <code>prevProps</code>,
+						l'altro no
+					</p>
+					<LoopDemo />
 				</div>
 			</div>
 		);
